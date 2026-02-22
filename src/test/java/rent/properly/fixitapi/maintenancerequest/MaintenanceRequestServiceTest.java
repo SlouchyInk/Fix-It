@@ -45,7 +45,6 @@ public class MaintenanceRequestServiceTest {
         property.setAddress("Downtown Townhome");
         property.setId(1L);
         inputDto.setStatus(MaintenanceRequestStatus.OPEN);
-        inputDto.setDateCreated(LocalDateTime.of(2024, 4, 1, 0, 0, 0));
         inputDto.setCost(BigDecimal.valueOf(150.0));
         inputDto.setDescription("Test");
         inputDto.setPriority(MaintenanceRequestPriority.MEDIUM);
@@ -71,7 +70,6 @@ public class MaintenanceRequestServiceTest {
         MaintenanceRequestDto resultDto = new MaintenanceRequestDto();
         resultDto.setId(1L);
         resultDto.setStatus(MaintenanceRequestStatus.OPEN);
-        resultDto.setDateCreated(LocalDateTime.of(2024, 4, 1, 0, 0, 0));
         resultDto.setCost(BigDecimal.valueOf(150.0));
         resultDto.setDescription("Test");
         resultDto.setPriority(MaintenanceRequestPriority.MEDIUM);
@@ -87,7 +85,6 @@ public class MaintenanceRequestServiceTest {
         assertNotNull(result);
         assertEquals(1L, result.getId());
         assertEquals(MaintenanceRequestStatus.OPEN, result.getStatus());
-        assertEquals(LocalDateTime.of(2024, 4, 1, 0, 0, 0), result.getDateCreated());
         assertEquals(BigDecimal.valueOf(150.0), result.getCost());
         assertEquals("Test", result.getDescription());
         assertEquals(MaintenanceRequestPriority.MEDIUM, result.getPriority());
@@ -117,7 +114,6 @@ public class MaintenanceRequestServiceTest {
         MaintenanceRequestDto maintenanceRequestDto = new MaintenanceRequestDto();
         maintenanceRequestDto.setId(1L);
         maintenanceRequestDto.setStatus(MaintenanceRequestStatus.OPEN);
-        maintenanceRequestDto.setDateCreated(LocalDateTime.of(2024, 4, 1, 0, 0, 0));
         maintenanceRequestDto.setCost(BigDecimal.valueOf(150.0));
         maintenanceRequestDto.setDescription("Test");
         maintenanceRequestDto.setPriority(MaintenanceRequestPriority.MEDIUM);
@@ -134,7 +130,6 @@ public class MaintenanceRequestServiceTest {
 
         assertEquals(BigDecimal.valueOf(150.0), result.getCost());
         assertEquals("Test", result.getDescription());
-        assertEquals(LocalDateTime.of(2024, 4, 1, 0, 0, 0), result.getDateCreated());
         assertEquals(MaintenanceRequestStatus.OPEN, result.getStatus());
         assertEquals(MaintenanceRequestPriority.MEDIUM, result.getPriority());
         assertEquals(property.getId(), result.getPropertyId());
@@ -169,7 +164,6 @@ public class MaintenanceRequestServiceTest {
         MaintenanceRequestDto updateDto = new MaintenanceRequestDto();
         updateDto.setId(maintenanceRequestId);
         updateDto.setStatus(MaintenanceRequestStatus.CLOSED);
-        updateDto.setDateCreated(LocalDateTime.of(2024, 4, 1, 0, 0, 0));
         updateDto.setCost(BigDecimal.valueOf(150.0));
         updateDto.setDescription("Test");
         updateDto.setPriority(MaintenanceRequestPriority.MEDIUM);
@@ -187,7 +181,6 @@ public class MaintenanceRequestServiceTest {
         MaintenanceRequestDto resultDto = new MaintenanceRequestDto();
         resultDto.setId(maintenanceRequestId);
         resultDto.setStatus(MaintenanceRequestStatus.CLOSED);
-        resultDto.setDateCreated(LocalDateTime.of(2024, 4, 1, 0, 0, 0));
         resultDto.setCost(BigDecimal.valueOf(150.0));
         resultDto.setDescription("Test");
         resultDto.setPriority(MaintenanceRequestPriority.MEDIUM);
@@ -201,7 +194,6 @@ public class MaintenanceRequestServiceTest {
 
         assertEquals(maintenanceRequestId, result.getId());
         assertEquals("Test", result.getDescription());
-        assertEquals(LocalDateTime.of(2024, 4, 1, 0, 0, 0), result.getDateCreated());
         assertEquals(MaintenanceRequestStatus.CLOSED, result.getStatus());
         assertEquals(MaintenanceRequestPriority.MEDIUM, result.getPriority());
         assertEquals(property.getId(), result.getPropertyId());

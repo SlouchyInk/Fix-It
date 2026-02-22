@@ -6,7 +6,6 @@ import jakarta.validation.constraints.NotNull;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
-import net.bytebuddy.asm.Advice;
 import rent.properly.fixitapi.property.Property;
 
 import java.math.BigDecimal;
@@ -29,7 +28,6 @@ public class MaintenanceRequest {
     @NotBlank
     private String description;
 
-    @NotNull
     private LocalDateTime dateCreated;
 
     private LocalDateTime dateUpdated;

@@ -39,7 +39,7 @@ public class MaintenanceRequestController {
 
     @PutMapping("{id}")
     public ResponseEntity<MaintenanceRequestDto> updateMaintenanceRequest(
-            @Validated(OnUpdate.class) @PathVariable Long id, @RequestBody MaintenanceRequestDto dto) {
+            @PathVariable Long id, @Validated(OnUpdate.class) @RequestBody MaintenanceRequestDto dto) {
         return ResponseEntity.ok(maintenanceRequestService.updateMaintenanceRequest(id, dto));
     }
 

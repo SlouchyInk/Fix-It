@@ -22,9 +22,6 @@ public class MaintenanceRequestDto {
     @Size(min = 2, message = "Description must be at least 2 characters long", groups = {OnCreate.class, OnUpdate.class})
     private String description;
 
-    @NotNull(message = "Date cannot be null", groups = {OnCreate.class})
-    private LocalDateTime dateCreated;
-
     @NotNull(message = "Status cannot be null", groups = {OnCreate.class})
     private MaintenanceRequestStatus status;
 

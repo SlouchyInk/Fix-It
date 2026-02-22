@@ -1,5 +1,6 @@
 package rent.properly.fixitapi.maintenancerequest;
 
+import jakarta.transaction.Transactional;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
@@ -33,6 +34,7 @@ public class MaintenanceRequestServiceImpl implements MaintenanceRequestService 
 
         MaintenanceRequest maintenanceRequest = maintenanceRequestMapper.toEntity(maintenanceRequestDto);
         maintenanceRequest.setProperty(property);
+        maintenanceRequest.setDateCreated(LocalDateTime.now());
 
         MaintenanceRequest savedMaintenanceRequest = maintenanceRequestRepository.save(maintenanceRequest);
 
@@ -68,6 +70,7 @@ public class MaintenanceRequestServiceImpl implements MaintenanceRequestService 
         return maintenanceRequestMapper.toDto(maintenanceRequest);
     }
 
+    @Transactional
     @Override
     public MaintenanceRequestDto updateMaintenanceRequest(Long id, MaintenanceRequestDto updatedMaintenanceRequest) {
         MaintenanceRequest maintenanceRequest = maintenanceRequestRepository.findById(id)
@@ -92,6 +95,7 @@ public class MaintenanceRequestServiceImpl implements MaintenanceRequestService 
         return maintenanceRequestMapper.toDto(updatedMaintenanceRequestEntity);
     }
 
+    @Transactional
     @Override
     public void deleteMaintenanceRequest(Long id) {
         MaintenanceRequest maintenanceRequest = maintenanceRequestRepository.findById(id)

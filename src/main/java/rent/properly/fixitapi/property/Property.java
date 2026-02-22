@@ -22,6 +22,6 @@ public class Property {
     private String address;
     private String nickname;
 
-    @OneToMany(mappedBy = "property", cascade = CascadeType.ALL)
+    @OneToMany(mappedBy = "property", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<MaintenanceRequest> maintenanceRequests;
 }

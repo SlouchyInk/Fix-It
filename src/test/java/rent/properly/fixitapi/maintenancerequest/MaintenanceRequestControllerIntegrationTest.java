@@ -15,18 +15,15 @@ import rent.properly.fixitapi.property.Property;
 import rent.properly.fixitapi.property.PropertyRepository;
 import tools.jackson.databind.ObjectMapper;
 
-import javax.print.attribute.standard.Media;
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
 
 import static org.hamcrest.Matchers.is;
 import static org.junit.jupiter.api.Assertions.*;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;
-import static org.springframework.test.web.servlet.result.MockMvcResultHandlers.print;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
 
 
-@ExtendWith(SpringExtension.class)
 @SpringBootTest(
         webEnvironment = SpringBootTest.WebEnvironment.MOCK,
         classes = FixItApiApplication.class)
@@ -65,7 +62,6 @@ public class MaintenanceRequestControllerIntegrationTest {
 
         maintenanceRequestDto.setCost(BigDecimal.valueOf(150.0));
         maintenanceRequestDto.setDescription("test");
-        maintenanceRequestDto.setDateCreated(LocalDateTime.of(2024, 4, 1, 0, 0, 0));
         maintenanceRequestDto.setStatus(MaintenanceRequestStatus.OPEN);
         maintenanceRequestDto.setPriority(MaintenanceRequestPriority.HIGH);
         maintenanceRequestDto.setPropertyId(property.getId());
@@ -78,7 +74,6 @@ public class MaintenanceRequestControllerIntegrationTest {
                 .andExpect(status().isCreated())
                 .andExpect(jsonPath("$.cost", is(150.0)))
                 .andExpect(jsonPath("$.description", is("test")))
-                .andExpect(jsonPath("$.dateCreated", is("2024-04-01T00:00:00")))
                 .andExpect(jsonPath("$.status", is(MaintenanceRequestStatus.OPEN.toString())))
                 .andExpect(jsonPath("$.priority", is(MaintenanceRequestPriority.HIGH.toString())))
                 .andExpect(jsonPath("$.id").exists());
@@ -109,7 +104,6 @@ public class MaintenanceRequestControllerIntegrationTest {
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.cost", is(150.0)))
                 .andExpect(jsonPath("$.description", is("test")))
-                .andExpect(jsonPath("$.dateCreated", is("2024-04-01T00:00:00")))
                 .andExpect(jsonPath("$.status", is(MaintenanceRequestStatus.OPEN.toString())))
                 .andExpect(jsonPath("$.priority", is(MaintenanceRequestPriority.HIGH.toString())))
                 .andExpect(jsonPath("$.id", is(maintenanceRequest.getId().intValue())));
@@ -156,7 +150,6 @@ public class MaintenanceRequestControllerIntegrationTest {
         MaintenanceRequest maintenanceRequest = new MaintenanceRequest();
         maintenanceRequest.setCost(BigDecimal.valueOf(150.0));
         maintenanceRequest.setDescription("test");
-        maintenanceRequest.setDateCreated(LocalDateTime.of(2024, 4, 1, 0, 0, 0));
         maintenanceRequest.setStatus(MaintenanceRequestStatus.OPEN);
         maintenanceRequest.setPriority(MaintenanceRequestPriority.HIGH);
         maintenanceRequest.setProperty(savedProperty);
@@ -174,7 +167,6 @@ public class MaintenanceRequestControllerIntegrationTest {
         MaintenanceRequestDto maintenanceRequestDto = new MaintenanceRequestDto();
         maintenanceRequestDto.setCost(BigDecimal.valueOf(150.0));
         maintenanceRequestDto.setDescription("test");
-        maintenanceRequestDto.setDateCreated(LocalDateTime.of(2024, 4, 1, 0, 0, 0));
         maintenanceRequestDto.setStatus(MaintenanceRequestStatus.OPEN);
         maintenanceRequestDto.setPriority(MaintenanceRequestPriority.HIGH);
 
